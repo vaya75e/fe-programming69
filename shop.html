@@ -1,0 +1,21 @@
+<!-- วันชดเชย BE 20/07/69 , https://plearnjai.com/be2026/BE-Lab-Week3.html?fbclid=IwY2xjawTKjuhleHRuA2FlbQIxMQBzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEe0mUKbHVvNQ0qLXhZdSAi7kl3FhDBEscmJGc0g5JdMMEMncgVxYqWosMtvVk_aem_IB5mcH1vI41fYp7yB9t0RQ -->
+<!DOCTYPE html>
+<html>
+    
+<head>
+  <meta charset="UTF-8">
+  <title>หน้าร้านทดลอง</title>
+</head>
+
+<body>
+    <h1>หน้าร้านทดลอง</h1>
+    <pre id="out">กำลังสั่งอาหาร...</pre>
+
+    <script>
+        fetch("http://localhost:8080/menu")
+        .then(r => r.json())
+        .then(data => out.innerText = JSON.stringify(data, null, 2))
+        .catch(err => out.innerText = "โดนยามบล็อก " + err);
+    </script>
+</body>
+</html>
